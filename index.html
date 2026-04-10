@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今晚我想來點...</title>
+  <link rel="stylesheet" href="all.css">
+  <!-- 載入 Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- 載入 Google API Client -->
+  <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+
+  <!-- 登入介面，未登入前顯示 -->
+  <div id="login-section" class="section glass-panel active">
+    <h1>今晚我想來點...</h1>
+    <p class="subtitle">極致私密的晚餐點餐系統</p>
+    <div class="login-wrapper">
+      <button id="auth-button" class="btn primary-btn">Google 授權登入</button>
+    </div>
+    <div id="login-msg" class="msg"></div>
+  </div>
+
+  <!-- 主畫面 (登入後顯示) -->
+  <div id="main-section" class="section hidden">
+    <!-- Header -->
+    <header class="glass-panel">
+      <div class="user-info">
+        <span id="user-name"></span>
+        <span id="user-role" class="badge"></span>
+      </div>
+      <button id="logout-button" class="btn text-btn">登出</button>
+    </header>
+
+    <!-- 訊息提示 -->
+    <div id="sys-msg" class="msg hidden"></div>
+
+    <!-- 管理員介面 -->
+    <div id="admin-panel" class="panel hidden">
+      <h2>管理者設定面板</h2>
+      <div class="card glass-panel">
+        <h3>設定今日開放餐點</h3>
+        <p class="desc">請勾選要開放點餐的項目：</p>
+        <div id="admin-menu-list" class="checkbox-group">
+          <!-- JS 動態生成 checkboxes -->
+          <div class="loading">載入中...</div>
+        </div>
+      </div>
+      
+      <div class="card glass-panel">
+        <h3>設定今日食機</h3>
+        <p class="desc">點擊日期設定狀態：危險期 / 安全期 / 可以無套套!</p>
+        <div id="admin-calendar" class="calendar-grid">
+           <!-- JS 動態生成 -->
+        </div>
+      </div>
+
+      <button id="admin-save-btn" class="btn primary-btn full-width">儲存設定</button>
+    </div>
+
+    <!-- 饕客介面 -->
+    <div id="gourmet-panel" class="panel hidden">
+      <h2>饕客點餐面板</h2>
+      
+      <div class="card glass-panel">
+        <h3>今日開放餐點</h3>
+        <ul id="gourmet-menu-list" class="list-view">
+          <!-- JS 動態生成 -->
+          <div class="loading">載入中...</div>
+        </ul>
+      </div>
+
+      <div class="card glass-panel">
+        <h3>預約點餐</h3>
+        <p class="desc">請參閱今日食機，點擊日期進行點餐</p>
+        <div class="calendar-legend">
+           <span class="legend danger">危險期</span>
+           <span class="legend safe">安全期</span>
+           <span class="legend raw">可以無套套!</span>
+        </div>
+        <div id="gourmet-calendar" class="calendar-grid">
+           <!-- JS 動態生成 -->
+        </div>
+      </div>
+
+      <!-- 點餐表單 (預設隱藏，點擊日期後顯示) -->
+      <div id="order-form-container" class="card glass-panel hidden">
+        <h3>新增訂單 - <span id="selected-date-display"></span></h3>
+        <form id="order-form">
+          <input type="hidden" id="order-date" />
+          
+          <div class="form-group">
+            <label for="order-meal">餐點</label>
+            <select id="order-meal" required>
+              <option value="" disabled selected>請選擇餐點</option>
+              <!-- JS 動態生成 -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="order-type">餐點類型</label>
+            <input type="text" id="order-type" readonly placeholder="自動帶入">
+          </div>
+
+          <div class="form-group">
+            <label for="order-hungry">飢餓程度</label>
+            <input type="text" id="order-hungry" readonly placeholder="自動帶入">
+          </div>
+
+          <div class="form-group">
+            <label for="order-note">備註</label>
+            <input type="text" id="order-note" placeholder="選填設定">
+          </div>
+
+          <button type="submit" class="btn primary-btn full-width">送出訂單</button>
+        </form>
+      </div>
+
+      <div class="card glass-panel">
+        <h3>我的訂單紀錄</h3>
+        <ul id="my-orders-list" class="list-view">
+          <!-- JS 動態生成 -->
+          <div class="loading">載入中...</div>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="all.js"></script>
+</body>
+</html>
